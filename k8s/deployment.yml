@@ -1,19 +1,19 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: app1
+  name: nginx-app
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: app1
+      app: nginx
   template:
     metadata:
       labels:
-        app: app1
+        app: nginx
     spec:
       containers:
-      - name: nginx
-        image: nginx
-        ports:
-        - containerPort: 80
+        - name: nginx
+          image: nginx:latest
+          ports:
+            - containerPort: 80
